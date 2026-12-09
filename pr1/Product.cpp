@@ -1,1 +1,19 @@
 #include "Product.h"
+#include <iostream>
+using namespace std;
+
+istream& operator >> (istream& in, Product &product) {
+	cout << "Введіть id: ";
+	in >> product.id;
+	cout << "Ввеідть назву продукту: ";
+	in >> product.name;
+	cout << "Ввеідть виробника: ";
+	in >> product.manufacturer;
+	cout << "Введіть ціну: ";
+	in >> product.price;
+	cout << "Введіть термін зберігання: ";
+	in >> product.storagePeriod;
+	cout << "Введіть склад продукту кількість калорій (на 100 г): ";
+	in >> product.productCompositionCalorieCount;
+	return in;
+}

@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+using namespace std;
 
 class Product {
 	int id;
@@ -18,4 +19,6 @@ public:
 	Product(const Product& other)
 		:id(other.id), name(other.name), manufacturer(other.manufacturer), price(other.price), storagePeriod(other.storagePeriod), amount(other.amount), productCompositionCalorieCount(other.productCompositionCalorieCount)
 	{};
+
+	friend istream& operator >> (istream& in, Product& product);
 };
