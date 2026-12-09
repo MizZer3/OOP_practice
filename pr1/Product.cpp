@@ -2,6 +2,8 @@
 #include <iostream>
 using namespace std;
 
+Product::~Product() = default;
+
 istream& operator >> (istream& in, Product &product) {
 	cout << "Введіть id: ";
 	in >> product.id;
