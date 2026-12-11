@@ -22,4 +22,5 @@ public:
 
 	friend istream& operator >> (istream& in, Product& product);
 	friend ostream& operator << (ostream& out, Product& product);
+	friend bool operator == (const Product& left, const Product& right);
 };

@@ -29,3 +29,15 @@ ostream& operator << (ostream& out, Product& product) {
 	cout << "склад продукту кількість калорій (на 100 г): " << product.productCompositionCalorieCount;
 	return out;
 }
+
+bool operator == (const Product& left, const Product& right) {
+	if (left.id == right.id
+		&& left.name == right.name
+		&& left.manufacturer == right.manufacturer
+		&& left.price == right.price
+		&& left.storagePeriod == right.storagePeriod
+		&& left.amount == right.amount
+		&& left.productCompositionCalorieCount == right.productCompositionCalorieCount)
+		return true;
+	return false;
+}
