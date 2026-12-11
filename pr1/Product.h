@@ -21,4 +21,5 @@ public:
 	{};
 
 	friend istream& operator >> (istream& in, Product& product);
+	friend ostream& operator << (ostream& out, Product& product);
 };

@@ -19,3 +19,13 @@ istream& operator >> (istream& in, Product &product) {
 	in >> product.productCompositionCalorieCount;
 	return in;
 }
+
+ostream& operator << (ostream& out, Product& product) {
+	cout << "id: " << product.id;
+	cout << "назву продукту: " << product.name;
+	cout << "виробника: " << product.manufacturer;
+	cout << "ціну: " << product.price;
+	cout << "термін зберігання: " << product.storagePeriod;
+	cout << "склад продукту кількість калорій (на 100 г): " << product.productCompositionCalorieCount;
+	return out;
+}
