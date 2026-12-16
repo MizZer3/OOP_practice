@@ -15,18 +15,21 @@ istream& operator >> (istream& in, Product &product) {
 	in >> product.price;
 	cout << "Введіть термін зберігання: ";
 	in >> product.storagePeriod;
+	cout << "Введіть кількість: ";
+	in >> product.amount;
 	cout << "Введіть склад продукту кількість калорій (на 100 г): ";
 	in >> product.productCompositionCalorieCount;
 	return in;
 }
 
 ostream& operator << (ostream& out, Product& product) {
-	cout << "id: " << product.id;
-	cout << "назву продукту: " << product.name;
-	cout << "виробника: " << product.manufacturer;
-	cout << "ціну: " << product.price;
-	cout << "термін зберігання: " << product.storagePeriod;
-	cout << "склад продукту кількість калорій (на 100 г): " << product.productCompositionCalorieCount;
+	cout << "id: " << product.id << endl;
+	cout << "назву продукту: " << product.name << endl;
+	cout << "виробника: " << product.manufacturer << endl;
+	cout << "ціну: " << product.price << endl;
+	cout << "термін зберігання: " << product.storagePeriod << endl;
+	cout << "кількість: " << product.amount << endl;
+	cout << "склад продукту кількість калорій (на 100 г): " << product.productCompositionCalorieCount << endl;
 	return out;
 }
 
