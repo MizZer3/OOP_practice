@@ -1,23 +1,19 @@
 #pragma once
 #include <string>
+#include "Base.h"
 using namespace std;
 
-class Product {
-	int id;
-	std::string name;
-	std::string manufacturer;
-	double price;
-	std::string storagePeriod;
+class Product : public Base{
 	int amount;
 	std::string productCompositionCalorieCount;
 public:
 	Product() {};
 	Product(int id, std::string name, std::string manufacturer, double price, std::string storagePeriod, int amount, std::string productCompositionCalorieCount)
-		:id(id), name(name), manufacturer(manufacturer), price(price), storagePeriod(storagePeriod), amount(amount), productCompositionCalorieCount(productCompositionCalorieCount)
+		:Base(id, name, manufacturer, price, storagePeriod), amount(amount), productCompositionCalorieCount(productCompositionCalorieCount)
 	{};
 	~Product();
 	Product(const Product& other)
-		:id(other.id), name(other.name), manufacturer(other.manufacturer), price(other.price), storagePeriod(other.storagePeriod), amount(other.amount), productCompositionCalorieCount(other.productCompositionCalorieCount)
+		:Base(id, name, manufacturer, price, storagePeriod), amount(other.amount), productCompositionCalorieCount(other.productCompositionCalorieCount)
 	{};
 
 	friend istream& operator >> (istream& in, Product& product);
