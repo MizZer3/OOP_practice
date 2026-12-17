@@ -26,3 +26,14 @@ bool operator == (const Product& left, const Product& right) {
 		&& left.amount == right.amount
 		&& left.productCompositionCalorieCount == right.productCompositionCalorieCount;
 }
+
+void Product::showRecommendation() const {
+	cout << "Продукт \"" << name << "\": ";
+	if (amount > 0) {
+		cout << "у наявності (" << amount << " шт.), загальна вартість: " << price * amount << ". ";
+	}
+	else {
+		cout << "немає в наявності. ";
+	}
+	cout << "Склад/калорійність: " << productCompositionCalorieCount << endl;
+}

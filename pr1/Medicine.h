@@ -17,4 +17,6 @@ public:
 	friend istream& operator >> (istream& in, Medicine& med);
 	friend ostream& operator << (ostream& out, const Medicine& med);
 	friend bool operator == (const Medicine& left, const Medicine& right);
+
+	virtual void showRecommendation() const override;
 };

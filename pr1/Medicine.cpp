@@ -23,3 +23,14 @@ bool operator == (const Medicine& left, const Medicine& right) {
 		&& left.prescriptionNeed == right.prescriptionNeed
 		&& left.activeIngredients == right.activeIngredients;
 }
+
+void Medicine::showRecommendation() const {
+	cout << "Ліки \"" << name << "\": ";
+	if (prescriptionNeed) {
+		cout << "потрібен рецепт лікаря. ";
+	}
+	else {
+		cout << "не потрібен рецепт лікаря";
+	}
+	cout << "Активні інгредієнти: " << activeIngredients << endl;
+}

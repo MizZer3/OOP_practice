@@ -22,4 +22,5 @@ public:
 	friend ostream& operator<<(ostream& out, const Base& base);
 	friend bool operator==(const Base& left, const Base& right);
 
+	virtual void showRecommendation() const = 0;
 };
