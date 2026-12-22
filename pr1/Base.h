@@ -23,4 +23,6 @@ public:
 	friend bool operator==(const Base& left, const Base& right);
 
 	virtual void showRecommendation() const = 0;
+
+	virtual void print(ostream& out) const;
 };

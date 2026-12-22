@@ -14,10 +14,8 @@ istream& operator >> (istream& in, Product &product) {
 	return in;
 }
 
-ostream& operator << (ostream& out, Product& product) {
-	out << static_cast<const Base&>(product);
-	out << "кількість: " << product.amount << endl;
-	out << "склад продукту кількість калорій (на 100 г): " << product.productCompositionCalorieCount << endl;
+ostream& operator<<(ostream& out, Product& product) {
+	product.print(out);
 	return out;
 }
 
@@ -36,4 +34,10 @@ void Product::showRecommendation() const {
 		cout << "немає в наявності. ";
 	}
 	cout << "Склад/калорійність: " << productCompositionCalorieCount << endl;
+}
+
+void Product::print(ostream& out) const {
+	Base::print(out);
+	out << "кількість: " << amount << endl;
+	out << "склад продукту кількість калорій (на 100 г): " << productCompositionCalorieCount << endl;
 }

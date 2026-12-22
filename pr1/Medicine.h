@@ -7,7 +7,7 @@ class Medicine : public Base {
 	bool prescriptionNeed;
 	string activeIngredients;
 public:
-	Medicine() {};
+	Medicine() { cin >> *this;};
 	Medicine(int id, string name, string manufacturer, double price, string storagePeriod, bool prescriptionNeed, string activeIngredients)
 		: Base(id, name, manufacturer, price, storagePeriod), prescriptionNeed(prescriptionNeed), activeIngredients(activeIngredients)
 	{};
@@ -19,4 +19,6 @@ public:
 	friend bool operator == (const Medicine& left, const Medicine& right);
 
 	virtual void showRecommendation() const override;
+
+	void print(ostream& out) const override;
 };

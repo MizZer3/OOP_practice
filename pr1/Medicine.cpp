@@ -11,10 +11,8 @@ istream& operator >> (istream& in, Medicine& med) {
 	return in;
 }
 
-ostream& operator << (ostream& out, const Medicine& med) {
-	out << static_cast<const Base&>(med);
-	out << "чи потрібен рецепт: " << med.prescriptionNeed << endl;
-	out << "активні інгредієнти: " << med.activeIngredients << endl;
+ostream& operator<<(ostream& out, const Medicine& med) {
+	med.print(out);
 	return out;
 }
 
@@ -33,4 +31,10 @@ void Medicine::showRecommendation() const {
 		cout << "не потрібен рецепт лікаря";
 	}
 	cout << "Активні інгредієнти: " << activeIngredients << endl;
+}
+
+void Medicine::print(ostream& out) const {
+	Base::print(out);
+	out << "чи потрібен рецепт: " << prescriptionNeed << endl;
+	out << "активні інгредієнти: " << activeIngredients << endl;
 }
