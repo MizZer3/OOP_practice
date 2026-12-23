@@ -3,85 +3,105 @@
 #include <string>
 #include "Medicine.h"
 #include "Vector.h"
+#include <vector>
+#include <algorithm>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 int menu();
 
 int main()
 {
     system("chcp 65001");
-
-    Vector<int> vInt;
-    for (int i = 1; i <= 12; i++) {
-        vInt.push_back(i * 10);
-    }
-    vInt.pop_back();
-    cout << "Vector<int> (size=" << vInt.getSize() << ", capacity=" << vInt.getCapacity() << "): ";
-    for (int i = 0; i < vInt.getSize(); i++) {
-        cout << vInt[i] << " ";
-    }
-    cout << endl;
-
-    Vector<long> vLong;
-    vLong.push_back(100000L);
-    vLong.push_back(200000L);
-    cout << "Vector<long>: " << vLong.at(0) << ", " << vLong.at(1) << endl;
-
-    Vector<float> vFloat;
-    vFloat.push_back(1.5f);
-    vFloat.push_back(2.75f);
-    cout << "Vector<float>: " << vFloat[0] << ", " << vFloat[1] << endl;
-
-    Vector<double> vDouble;
-    vDouble.push_back(3.14159);
-    vDouble.push_back(2.71828);
-    cout << "Vector<double>: " << vDouble[0] << ", " << vDouble[1] << endl;
-
-
-
-
-    Vector<Base*> items;
-    items.push_back(new Product(1, "Milk", "Galychyna", 45.5, "7 days", 2, "60 kcal"));
-    items.push_back(new Product(2, "Bread", "Kyivhlib", 30.0, "3 days", 1, "250 kcal"));
-    items.push_back(new Medicine(3, "Ibuprofen", "Darnitsa", 85.0, "2 years", false, "Ibuprofen 200mg"));
-    items.push_back(new Medicine(4, "Amoxicillin", "Arterium", 160.0, "3 years", true, "Amoxicillin 500mg"));
-
-    for (int i = 0; i < items.getSize(); i++) {
-        items[i]->showRecommendation();
-    }
-
-    for (int i = 0; i < items.getSize(); i++) {
-        delete items[i];
-    }
-
-
-
-
-    const int size = 5;
     int choice;
-    Base* arr[size];
-    for (int i = 0; i < size; i++) {
+
+    vector<Base*>base1(4);
+    for (int i = 0; i < base1.size(); i++) {
         choice = menu();
         switch (choice) {
         case(1):
-            arr[i] = new Product();
+            base1[i] = new Product();
             break;
         case(2):
-            arr[i] = new Medicine();
+            base1[i] = new Medicine();
+            break;
+
+        default:
+            cout << "Невірний вибір, спробуйте ще раз.\n";
+            i--;
             break;
         }
     }
 
-    for (int i = 0; i < size; i++) {
-        cout << *arr[i] << endl;
+    std::vector<Base*> base2 = base1;
+
+    for (auto it = base1.begin(); it != base1.end(); ) {
+        if (dynamic_cast<Product*>(*it) != nullptr) {
+            it = base1.erase(it);
+        }
+        else {
+            ++it;
+        }
     }
 
-    for (int i = 0; i < size; i++) {
-        arr[i]->showRecommendation();
+    for (auto it = base2.begin(); it != base2.end(); ) {
+        if (dynamic_cast<Medicine*>(*it) != nullptr) {
+            it = base2.erase(it);
+        }
+        else {
+            ++it;
+        }
     }
 
-    for (int i = 0; i < size; i++) {
-        delete arr[i];
+    cout << "\nВектор 1 (тільки Medicine)\n";
+    for (Base* item : base1) {
+        cout << *item << endl;
     }
+
+    cout << "\nВектор 2 (тільки Product)\n";
+    for (Base* item : base2) {
+        cout << *item << endl;
+    }
+
+    for (Base* item : base1) delete item;
+    for (Base* item : base2) delete item;
+
+
+
+
+
+
+    srand(time(0));
+
+    vector<int> v1(10);
+    for (size_t i = 0; i < v1.size(); i++) {
+        v1[i] = 2 * (rand() % 50) + 1;
+    }
+
+    vector<int> v2(10);
+    for (std::vector<int>::iterator it = v2.begin(); it != v2.end(); ++it) {
+        *it = 2 * (rand() % 50 + 1);
+    }
+
+    vector<int> v3(v1.size() + v2.size());
+    sort(v1.begin(), v1.end());
+    sort(v2.begin(), v2.end());
+
+    merge(v1.begin(), v1.end(), v2.begin(),
+        v2.end(), v3.begin());
+
+    for (int i = 0; i < v1.size(); i++) {
+        cout << v1[i] << "\t";
+    }
+    cout << endl;
+    for (int i = 0; i < v2.size(); i++) {
+        cout << v2[i] << "\t";
+    }
+    cout << endl;
+    for (int i = 0; i < v3.size(); i++) {
+        cout << v3[i] << "\t";
+    }
+    cout << endl;
 }
 
 
