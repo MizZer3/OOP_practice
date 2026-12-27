@@ -19,6 +19,7 @@ public:
     void connectToDataBase();
     void closeDataBase();
     QSqlDatabase getDB();
+    QString lastError() const;
 
     bool createTables();
     bool inserIntoTable(const Product &product);
@@ -26,6 +27,7 @@ public:
 
 private:
     QSqlDatabase db;
+    QString m_lastError;
 };
 
 #endif // SQLITEDBMANAGER_H
