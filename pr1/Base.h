@@ -25,4 +25,6 @@ public:
 	virtual void showRecommendation() const = 0;
 
 	virtual void print(ostream& out) const;
+
+	int getId() const { return id; }
 };

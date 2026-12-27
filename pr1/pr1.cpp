@@ -2,12 +2,13 @@
 #include "Product.h"
 #include <string>
 #include "Medicine.h"
-#include "Vector.h"
-#include <vector>
 #include <algorithm>
 #include <cstdlib>
 #include <ctime>
+#include <list>
+#include <map>
 using namespace std;
+
 int menu();
 
 int main()
@@ -15,100 +16,115 @@ int main()
     system("chcp 65001");
     int choice;
 
-    vector<Base*>base1(4);
-    for (int i = 0; i < base1.size(); i++) {
-        choice = menu();
-        switch (choice) {
-        case(1):
-            base1[i] = new Product();
-            break;
-        case(2):
-            base1[i] = new Medicine();
-            break;
-
-        default:
-            cout << "Невірний вибір, спробуйте ще раз.\n";
-            i--;
-            break;
-        }
-    }
-
-    std::vector<Base*> base2 = base1;
-
-    for (auto it = base1.begin(); it != base1.end(); ) {
-        if (dynamic_cast<Product*>(*it) != nullptr) {
-            it = base1.erase(it);
-        }
-        else {
-            ++it;
-        }
-    }
-
-    for (auto it = base2.begin(); it != base2.end(); ) {
-        if (dynamic_cast<Medicine*>(*it) != nullptr) {
-            it = base2.erase(it);
-        }
-        else {
-            ++it;
-        }
-    }
-
-    cout << "\nВектор 1 (тільки Medicine)\n";
-    for (Base* item : base1) {
-        cout << *item << endl;
-    }
-
-    cout << "\nВектор 2 (тільки Product)\n";
-    for (Base* item : base2) {
-        cout << *item << endl;
-    }
-
-    for (Base* item : base1) delete item;
-    for (Base* item : base2) delete item;
-
-
-
-
-
-
     srand(time(0));
 
-    vector<int> v1(10);
-    for (size_t i = 0; i < v1.size(); i++) {
-        v1[i] = 2 * (rand() % 50) + 1;
+    // --- п. 2–4: робота з std::list ---
+    list<int> l1;
+    for (int i = 0; i < 10; i++) {
+        l1.push_back(2 * (rand() % 50) + 1);
     }
 
-    vector<int> v2(10);
-    for (std::vector<int>::iterator it = v2.begin(); it != v2.end(); ++it) {
+    list<int> l2(10);
+    for (auto it = l2.begin(); it != l2.end(); ++it) {
         *it = 2 * (rand() % 50 + 1);
     }
 
-    vector<int> v3(v1.size() + v2.size());
-    sort(v1.begin(), v1.end());
-    sort(v2.begin(), v2.end());
+    l1.sort();
+    l2.sort();
 
-    merge(v1.begin(), v1.end(), v2.begin(),
-        v2.end(), v3.begin());
+    list<int> l3(l1.size() + l2.size());
+    merge(l1.begin(), l1.end(), l2.begin(), l2.end(), l3.begin());
 
-    for (int i = 0; i < v1.size(); i++) {
-        cout << v1[i] << "\t";
-    }
+    cout << "l1: ";
+    for (int x : l1) cout << x << "\t";
+    cout << "\nl2: ";
+    for (int x : l2) cout << x << "\t";
+    cout << "\nl3: ";
+    for (int x : l3) cout << x << "\t";
     cout << endl;
-    for (int i = 0; i < v2.size(); i++) {
-        cout << v2[i] << "\t";
+
+    map<int, Base*> objects;
+
+    do {
+        choice = menu();
+        switch (choice) {
+        case 1: {
+            int typeChoice;
+            cout << "Оберіть тип 1 - Продукт, 2 - Ліки: ";
+            cin >> typeChoice;
+
+            Base* obj = nullptr;
+            if (typeChoice == 1) {
+                obj = new Product();
+            }
+            else if (typeChoice == 2) {
+                obj = new Medicine();
+            }
+            else {
+                cout << "Невірний тип об'єкта.\n";
+                break;
+            }
+
+            int id = obj->getId();
+            if (objects.find(id) != objects.end()) {
+                delete objects[id]; // звільняємо старий об'єкт, якщо такий ID вже існував
+            }
+            objects[id] = obj;
+            cout << "Об'єкт з ID " << id << " додано до map.\n";
+            break;
+        }
+        case 2: {
+            int searchId;
+            cout << "Введіть ID об'єкта для пошуку: ";
+            cin >> searchId;
+
+            auto it = objects.find(searchId);
+            if (it != objects.end()) {
+                cout << "\nЗнайдений об'єкт (ID = " << it->first << "):\n";
+                cout << *(it->second) << endl;
+            }
+            else {
+                cout << "Об'єкт з ID " << searchId << " не знайдено.\n";
+            }
+            break;
+        }
+        case 3: {
+            if (objects.empty()) {
+                cout << "Контейнер map порожній.\n";
+            }
+            else {
+                cout << "\nУсі об'єкти в map:\n";
+                for (const auto& pair : objects) {
+                    cout << "--- ID: " << pair.first << " ---\n";
+                    cout << *(pair.second) << endl;
+                }
+            }
+            break;
+        }
+        case 0:
+            cout << "Вихід з програми.\n";
+            break;
+        default:
+            cout << "Невірний пункт меню, спробуйте ще раз.\n";
+            break;
+        }
+    } while (choice != 0);
+
+    for (auto& pair : objects) {
+        delete pair.second;
     }
-    cout << endl;
-    for (int i = 0; i < v3.size(); i++) {
-        cout << v3[i] << "\t";
-    }
-    cout << endl;
+
+    return 0;
 }
-
-
 
 int menu() {
     int choice;
-    cout << "Ввеідть 1 щоб створити продукт і 2 щоб створити ліки\n";
+    cout << "\nMenu\n";
+    cout << "1 - Додати об'єкт у map (Product або Medicine)\n";
+    cout << "2 - Вивести об'єкт з map за ID\n";
+    cout << "3 - Вивести всі об'єкти з map\n";
+    cout << "0 - Вийти\n";
+    cout << "Ваш вибір: ";
     cin >> choice;
     return choice;
 }
