@@ -41,11 +41,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="idLineEdit">
-        <property name="placeholderText">
-         <string>Ціле число, напр. 1</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="idLineEdit"/>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="nameLabel">
@@ -55,11 +51,7 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QLineEdit" name="nameLineEdit">
-        <property name="placeholderText">
-         <string>Напр. Молоко</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="nameLineEdit"/>
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="manufacturerLabel">
@@ -69,11 +61,7 @@
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QLineEdit" name="manufacturerLineEdit">
-        <property name="placeholderText">
-         <string>Напр. Галичина</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="manufacturerLineEdit"/>
       </item>
       <item row="3" column="0">
        <widget class="QLabel" name="priceLabel">
@@ -83,11 +71,7 @@
        </widget>
       </item>
       <item row="3" column="1">
-       <widget class="QLineEdit" name="priceLineEdit">
-        <property name="placeholderText">
-         <string>Напр. 45.5</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="priceLineEdit"/>
       </item>
       <item row="4" column="0">
        <widget class="QLabel" name="storagePeriodLabel">
@@ -97,11 +81,7 @@
        </widget>
       </item>
       <item row="4" column="1">
-       <widget class="QLineEdit" name="storagePeriodLineEdit">
-        <property name="placeholderText">
-         <string>Напр. 7 днів</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="storagePeriodLineEdit"/>
       </item>
       <item row="5" column="0">
        <widget class="QLabel" name="amountLabel">
@@ -111,11 +91,7 @@
        </widget>
       </item>
       <item row="5" column="1">
-       <widget class="QLineEdit" name="amountLineEdit">
-        <property name="placeholderText">
-         <string>Ціле число, напр. 10</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="amountLineEdit"/>
       </item>
       <item row="6" column="0">
        <widget class="QLabel" name="compositionLabel">
@@ -125,11 +101,7 @@
        </widget>
       </item>
       <item row="6" column="1">
-       <widget class="QLineEdit" name="compositionLineEdit">
-        <property name="placeholderText">
-         <string>Напр. Молоко коров'яче, 60 ккал</string>
-        </property>
-       </widget>
+       <widget class="QLineEdit" name="compositionLineEdit"/>
       </item>
      </layout>
     </item>

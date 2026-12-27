@@ -1,0 +1,16 @@
+*.pro.user*
+*.autosave
+*.o
+*.obj
+*.moc
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+Makefile*
+/.qmake.cache
+/.qmake.stash
+/build*/
+/.qtcreator/
+*.exe
+*.dll
+*.pdb
