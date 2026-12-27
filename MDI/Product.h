@@ -22,4 +22,7 @@ public:
 
 	void showRecommendation() const override;
 	void print(ostream& out) const override;
+
+	int getAmount() const { return amount; }
+	std::string getComposition() const { return productCompositionCalorieCount; }
 };

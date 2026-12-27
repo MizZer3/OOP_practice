@@ -1,4 +1,4 @@
-QT += widgets
+QT += widgets sql
 
 CONFIG += c++17
 
@@ -6,6 +6,7 @@ SOURCES += \
     Base.cpp \
     Medicine.cpp \
     Product.cpp \
+    sqlitedbmanager.cpp \
     createproductdialog.cpp \
     createmedicinedialog.cpp \
     productlistdialog.cpp \
@@ -17,6 +18,7 @@ HEADERS += \
     Base.h \
     Medicine.h \
     Product.h \
+    sqlitedbmanager.h \
     createproductdialog.h \
     createmedicinedialog.h \
     productlistdialog.h \

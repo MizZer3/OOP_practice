@@ -2,8 +2,8 @@
 #define PRODUCTLISTDIALOG_H
 
 #include <QDialog>
-#include <QVector>
-#include "Product.h"
+#include <QSqlDatabase>
+#include <QSqlTableModel>
 
 namespace Ui {
 class ProductListDialog;
@@ -14,13 +14,14 @@ class ProductListDialog : public QDialog
     Q_OBJECT
 
 public:
-    explicit ProductListDialog(QWidget *parent = nullptr);
+    explicit ProductListDialog(QSqlDatabase db, QWidget *parent = nullptr);
     ~ProductListDialog() override;
 
-    void updateList(const QVector<Product*> &products);
+    void refreshTable();
 
 private:
     Ui::ProductListDialog *ui;
+    QSqlTableModel *model;
 };
 
 #endif // PRODUCTLISTDIALOG_H

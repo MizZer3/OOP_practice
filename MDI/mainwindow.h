@@ -2,10 +2,10 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QVector>
 
 #include "Product.h"
 #include "Medicine.h"
+#include "sqlitedbmanager.h"
 #include "productlistdialog.h"
 #include "medicinelistdialog.h"
 
@@ -33,8 +33,7 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
-    QVector<Product*> products;
-    QVector<Medicine*> medicines;
+    SqliteDBManager *dbManager;
     ProductListDialog *productListDialog;
     MedicineListDialog *medicineListDialog;
 };

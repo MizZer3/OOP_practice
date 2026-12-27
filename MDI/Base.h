@@ -27,4 +27,8 @@ public:
 	std::string toString() const;
 
 	int getId() const { return id; }
+	string getName() const { return name; }
+	string getManufacturer() const { return manufacturer; }
+	double getPrice() const { return price; }
+	string getStoragePeriod() const { return storagePeriod; }
 };

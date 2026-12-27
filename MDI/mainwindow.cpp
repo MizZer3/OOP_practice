@@ -7,10 +7,16 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , productListDialog(new ProductListDialog(this))
-    , medicineListDialog(new MedicineListDialog(this))
+    , dbManager(new SqliteDBManager())
+    , productListDialog(nullptr)
+    , medicineListDialog(nullptr)
 {
     ui->setupUi(this);
+
+    dbManager->connectToDataBase();
+
+    productListDialog = new ProductListDialog(dbManager->getDB(), this);
+    medicineListDialog = new MedicineListDialog(dbManager->getDB(), this);
 
     connect(ui->createProductButton, &QPushButton::clicked, this, &MainWindow::openCreateProductDialog);
     connect(ui->createMedicineButton, &QPushButton::clicked, this, &MainWindow::openCreateMedicineDialog);
@@ -21,12 +27,7 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
-    qDeleteAll(products);
-    products.clear();
-
-    qDeleteAll(medicines);
-    medicines.clear();
-
+    delete dbManager;
     delete ui;
 }
 
@@ -46,14 +47,22 @@ void MainWindow::openCreateMedicineDialog()
 
 void MainWindow::onProductCreated(Product *product)
 {
-    products.push_back(product);
-    productListDialog->updateList(products);
+    if (product)
+    {
+        dbManager->inserIntoTable(*product);
+        productListDialog->refreshTable();
+        delete product;
+    }
 }
 
 void MainWindow::onMedicineCreated(Medicine *medicine)
 {
-    medicines.push_back(medicine);
-    medicineListDialog->updateList(medicines);
+    if (medicine)
+    {
+        dbManager->inserIntoTable(*medicine);
+        medicineListDialog->refreshTable();
+        delete medicine;
+    }
 }
 
 void MainWindow::toggleProductListDialog()
@@ -64,7 +73,7 @@ void MainWindow::toggleProductListDialog()
     }
     else
     {
-        productListDialog->updateList(products);
+        productListDialog->refreshTable();
         productListDialog->show();
         productListDialog->raise();
         productListDialog->activateWindow();
@@ -79,7 +88,7 @@ void MainWindow::toggleMedicineListDialog()
     }
     else
     {
-        medicineListDialog->updateList(medicines);
+        medicineListDialog->refreshTable();
         medicineListDialog->show();
         medicineListDialog->raise();
         medicineListDialog->activateWindow();

@@ -6,12 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>640</width>
-    <height>320</height>
+    <width>680</width>
+    <height>340</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Список об'єктів Product</string>
+   <string>Таблиця об'єктів Product</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -23,7 +23,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Створені об'єкти Product</string>
+      <string>Об'єкти Product у базі даних</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -31,7 +31,7 @@
     </widget>
    </item>
    <item>
-    <widget class="QListWidget" name="listWidget"/>
+    <widget class="QTableView" name="tableView"/>
    </item>
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout">

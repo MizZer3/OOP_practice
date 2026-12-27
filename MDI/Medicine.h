@@ -20,4 +20,7 @@ public:
 
 	void showRecommendation() const override;
 	void print(ostream& out) const override;
+
+	bool getPrescriptionNeed() const { return prescriptionNeed; }
+	string getActiveIngredients() const { return activeIngredients; }
 };
